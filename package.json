@@ -1,0 +1,16 @@
+{
+  "name": "usb-device-historian",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "A read-only, local-only USB device history CLI with SQLite persistence.",
+  "bin": { "usb-device-historian": "./src/cli.mjs" },
+  "scripts": {
+    "collect": "node src/cli.mjs collect",
+    "demo": "node src/cli.mjs collect --demo --db reports/demo-usb.sqlite",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/normalize.mjs && node --check src/adapters.mjs && node --check src/store.mjs && node --check src/cli.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,4 @@
+[
+  { "name": "Demo Secure Drive", "manufacturer": "Example Devices", "vendorId": "1a2b", "productId": "1001", "category": "Mass storage" },
+  { "name": "Demo USB Keyboard", "manufacturer": "Example Devices", "vendorId": "1a2b", "productId": "1002", "category": "Human interface device" }
+]
