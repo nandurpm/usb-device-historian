@@ -52,3 +52,46 @@ The synthetic records under `fixtures/` are explicitly simulated. Tests cover no
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+<!-- clear-use-guide -->
+## Clear use guide
+
+### Install
+
+Use Node.js 22 or newer, clone this repository, and install its dependencies:
+
+```bash
+git clone https://github.com/nandurpm/usb-device-historian.git
+cd usb-device-historian
+pnpm install
+```
+
+### Run it locally
+
+Create a safe synthetic sample first:
+
+```bash
+pnpm demo
+```
+
+To inspect the current computer's USB history with this local-only tool, run:
+
+```bash
+pnpm collect
+```
+
+Run these commands on the computer whose device history you intend to inspect. The collection workflow is read-only, but it may need normal local permissions to read platform-provided history.
+
+
+### Hosting boundary
+
+This repository is intentionally **local-only**. It is not deployed because a hosted service cannot safely inspect USB hardware or device history on your own computer. Use the local commands above instead.
+
+### Windows and Linux
+
+The same Node.js commands work in Windows PowerShell, Windows Command Prompt, and a Linux terminal. Use the platform-specific port command above only when you need a non-default local port.
+
+### Important scope
+
+This project follows its existing local-first and read-only boundaries. Demo/report content is generated or supplied through the documented local workflow; a hosted page does not provide hidden access to your device, private files, hardware, accounts, or network.
+
