@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: store.mjs
+ * PURPOSE: Loads, validates, and persists USB Device Historian records in local JSON or SQLite storage.
+ * ============================================================
+ */
+
 import { DatabaseSync } from "node:sqlite";
 
 export class UsbHistoryStore {

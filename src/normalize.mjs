@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: normalize.mjs
+ * PURPOSE: Normalizes platform-specific observations into USB Device Historian's stable records and derives summaries or recommendations.
+ * ============================================================
+ */
+
 import { createHash } from "node:crypto";
 
 function clean(value, fallback = "Unknown") { return typeof value === "string" && value.trim() ? value.trim() : fallback; }
