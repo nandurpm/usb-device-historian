@@ -26,7 +26,7 @@ Install **Node.js 22+** and pnpm. This is a portable local app, not a hosted web
 | Export JSON or CSV | `./run-local.sh export --format csv --out reports/devices.csv --db data/usb.sqlite` | `run-local.cmd export --format csv --out reports\devices.csv --db data\usb.sqlite` |
 | Poll while terminal is open | `./run-local.sh watch --interval 60 --db data/usb.sqlite` | `run-local.cmd watch --interval 60 --db data\usb.sqlite` |
 
-The watcher is deliberately a foreground process. For a laptop, run it only while needed; it does not create a hidden recurring task, transmit events, or continue after the terminal closes. If an adapter is unavailable, the CLI reports the failure and leaves any existing history intact. Use `--demo` to explore all features without collecting local device data.
+The watcher is deliberately a foreground process. For a laptop, run it only while needed; it does not create a hidden recurring task, transmit events, or continue after the terminal closes. If an adapter is unavailable, the CLI reports the failure and does not record an empty snapshot or false disconnection. A successful empty snapshot is different. CSV export escapes text and protects spreadsheet cells from formula interpretation; JSON retains exact values. Use `--demo` to explore all features without collecting local device data.
 
 ## Commands
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { csv } from "./csv.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { collectDemo, collectPlatform } from "./adapters.mjs";
@@ -53,35 +54,16 @@ async function collect(input, store) {
         warning: null,
       }
     : await collectPlatform();
-  const result = store.recordSnapshot(collected.devices);
+  const result = store.recordCollected(collected);
   print({
     ...result,
     source: collected.source,
     warning: collected.warning,
     devices: collected.devices,
   });
-  return collected.warning ? 0 : 0;
+  return result.skipped ? 1 : 0;
 }
-function csv(rows) {
-  const columns = [
-    "id",
-    "name",
-    "manufacturer",
-    "vendor_id",
-    "product_id",
-    "category",
-    "first_seen",
-    "last_seen",
-    "observation_count",
-    "connected",
-  ];
-  return [
-    columns.join(","),
-    ...rows.map((row) =>
-      columns.map((column) => JSON.stringify(row[column] ?? "")).join(","),
-    ),
-  ].join("\n");
-}
+
 async function main() {
   const [command, ...args] = process.argv.slice(2);
   if (!command || command === "--help" || command === "help")
@@ -127,7 +109,7 @@ async function main() {
     if (command !== "watch") store.close();
   }
 }
-main().catch((error) => {
+main().then(result => { if (typeof result === "number") process.exitCode = result; }).catch((error) => {
   process.stderr.write(`Error: ${error.message}\n`);
   process.exitCode = 1;
 });
